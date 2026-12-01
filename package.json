@@ -1,0 +1,11 @@
+{
+  "name": "clinic-appointment-system",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

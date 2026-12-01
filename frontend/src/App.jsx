@@ -42,11 +42,16 @@ export default function App() {
   // (a patient confirms or cancels from their link, another screen books...). We just reload.
   useEffect(() => {
     load();
-    const events = new EventSource(`/api/events?clinicId=${clinicId}`);
+    const apiBase = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+    const events = new EventSource(`${apiBase}/api/events?clinicId=${clinicId}`);
     events.onopen = () => { setLive(true); load(); }; // reload after a reconnect so nothing is missed
     events.onmessage = load;
     events.onerror = () => setLive(false);           // the browser reconnects by itself
-    return () => events.close();
+    const polling = setInterval(load, 15_000);
+    return () => {
+      events.close();
+      clearInterval(polling);
+    };
   }, [clinicId, load]);
 
   if (!data) return <p className="pad">{error || "Loading…"}</p>;

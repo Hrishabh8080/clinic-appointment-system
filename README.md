@@ -22,11 +22,10 @@ For a local one on macOS or Linux, run `createdb clinic`. The default `DATABASE_
 cd backend
 cp .env.example .env
 npm install
-npm start                            # http://localhost:5000, creates tables + sample data on first run
-
 cd ../frontend
 npm install
-npm run dev                          # http://localhost:5173 (talks to the backend through a proxy)
+cd ..
+npm run dev                           # starts backend :5000 and frontend :5173 together
 ```
 
 For a single-server setup, run `npm run build` in `frontend/`, then `npm start` in `backend/` serves the app at http://localhost:5000.
@@ -87,5 +86,6 @@ PASS: exactly one person got the slot.
 ## Deploy (free tier)
 
 1. Create a Postgres database on [Neon](https://neon.tech) and copy its connection string.
-2. Push this repo to GitHub, then on [Render](https://render.com) choose **New → Blueprint**. It reads [render.yaml](render.yaml).
-3. Set `DATABASE_URL`, and set `PUBLIC_URL` to the Render URL. One service serves the API, the receptionist app and the patient links.
+2. For Vercel, import this GitHub repository. Set `DATABASE_URL` and `LINK_SECRET` in the Vercel project environment settings.
+3. Set `PUBLIC_URL` to the final Vercel deployment URL so patient links use the correct domain.
+4. Alternatively, use Render with [render.yaml](render.yaml); set `DATABASE_URL` and `PUBLIC_URL` there.
